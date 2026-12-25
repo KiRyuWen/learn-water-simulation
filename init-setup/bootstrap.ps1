@@ -1,5 +1,5 @@
 # For a freshly reset PC: gets portable Git, clones the repo to the Desktop, installs the tools.
-# Keep this file ASCII (see scripts/setup.ps1).
+# Keep this file ASCII (see setup.ps1).
 & {
     $ErrorActionPreference = 'Stop'
     $ProgressPreference = 'SilentlyContinue'
@@ -11,9 +11,9 @@
     if ($env:WATER_REPO) { $repo = $env:WATER_REPO }
     if ($env:WATER_DEST) { $dest = $env:WATER_DEST }
 
-    if (Test-Path $dest) { throw "$dest already exists. Run setup.cmd inside it instead." }
+    if (Test-Path $dest) { throw "$dest already exists. Run init-setup\setup.cmd inside it instead." }
 
-    # Same version and hash as in scripts/setup.ps1.
+    # Same version and hash as in setup.ps1.
     $url = 'https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/MinGit-2.56.1.2-64-bit.zip'
     $sha = 'e9a9cad9be796c049d2bf709aadb728d85615011675b8e0c67548bda66f30d28'
     $tmp = Join-Path $env:TEMP ('water-git-' + [guid]::NewGuid().ToString('N'))
@@ -35,7 +35,7 @@
         Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
     }
 
-    if ($env:WATER_ONLY) { & "$dest\setup.cmd" -Only $env:WATER_ONLY } else { & "$dest\setup.cmd" }
+    if ($env:WATER_ONLY) { & "$dest\init-setup\setup.cmd" -Only $env:WATER_ONLY } else { & "$dest\init-setup\setup.cmd" }
     if ($LASTEXITCODE) { throw 'setup failed' }
-    Write-Host "Ready: $dest  (open dev.cmd to start)"
+    Write-Host "Ready: $dest  (open init-setup\dev.cmd to start)"
 }

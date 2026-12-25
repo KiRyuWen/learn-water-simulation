@@ -7,7 +7,7 @@
 按 `Win + R`，貼上這行後按 Enter（貼在 PowerShell 或命令提示字元也可以）：
 
 ```
-cmd /k "curl -sSfLo %TEMP%\water.ps1 https://raw.githubusercontent.com/KiRyuWen/learn-water-simulation/main/init-setup/bootstrap.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File %TEMP%\water.ps1"
+powershell -noexit -ep bypass -c "irm https://raw.githubusercontent.com/KiRyuWen/learn-water-simulation/main/init-setup/bootstrap.ps1 | iex"
 ```
 
 看到 `Ready:` 就完成了。專案會在桌面的 `learn-water-simulation`。
